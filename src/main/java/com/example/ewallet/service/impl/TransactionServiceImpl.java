@@ -75,6 +75,20 @@ public class TransactionServiceImpl implements TransactionService {
                 pageResult.isLast());
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public TransactionResponse getDetail(Long id) {
+        Long userId = SecurityUtils.getCurrentUserId();
+
+        Wallet wallet = walletRepository.findByUserId(userId).
+                orElseThrow(() -> new BusinessException(ErrorCode.WALLET_NOT_FOUND));
+
+        Transaction transaction = transactionRepository.findByIdAndWalletId(id, wallet.getId()).
+                orElseThrow(() -> new BusinessException(ErrorCode.TRANSACTION_NOT_FOUND));
+
+        return toResponse(transaction);
+    }
+
     private Pageable buildPageable(Integer page, Integer size, String sort) {
         int safePage = (page == null || page < 0) ? DEFAULT_PAGE : page;
         int safeSize = (size == null || size < 1)

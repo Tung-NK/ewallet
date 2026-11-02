@@ -52,7 +52,10 @@ public enum ErrorCode {
             "Số tiền chuyển vượt quá hạn mức cho phép"),
 
     TRANSFER_SAME_WALLET(HttpStatus.UNPROCESSABLE_ENTITY,
-            "Không thể chuyển tiền cho chính mình");
+            "Không thể chuyển tiền cho chính mình"),
+
+    TRANSACTION_NOT_FOUND(HttpStatus.NOT_FOUND,
+            "Không tìm thấy giao dịch");
 
     private final HttpStatus httpStatus;
     private final String defaultMessage;

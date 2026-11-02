@@ -15,4 +15,6 @@ public interface TransactionService {
                                                  LocalDate fromDate,
                                                  LocalDate toDate,
                                                  String sort);
+
+    TransactionResponse getDetail(Long id);
 }

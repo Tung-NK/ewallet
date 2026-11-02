@@ -8,10 +8,7 @@ import com.example.ewallet.entity.TransactionType;
 import com.example.ewallet.service.TransactionService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 
@@ -42,5 +39,11 @@ public class TransactionController {
 
         return ResponseEntity.ok(
                 ApiResponse.success("Lấy lịch sử giao dịch thành công", data));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<TransactionResponse>> getDetail(@PathVariable Long id) {
+        TransactionResponse data = transactionService.getDetail(id);
+        return ResponseEntity.ok(ApiResponse.success("Lấy chi tiết giao dịch thành công", data));
     }
 }
