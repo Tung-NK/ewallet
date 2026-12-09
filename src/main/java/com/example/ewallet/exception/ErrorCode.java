@@ -55,7 +55,10 @@ public enum ErrorCode {
             "Không thể chuyển tiền cho chính mình"),
 
     TRANSACTION_NOT_FOUND(HttpStatus.NOT_FOUND,
-            "Không tìm thấy giao dịch");
+            "Không tìm thấy giao dịch"),
+
+    ROLE_NOT_ALLOWED(HttpStatus.FORBIDDEN,
+            "Vai trò của bạn không được phép gọi endpoint này");
 
     private final HttpStatus httpStatus;
     private final String defaultMessage;
